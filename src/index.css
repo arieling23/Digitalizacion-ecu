@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Importar Inter desde Google Fonts ── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --primary: #1e40af;
+  --accent: #14b8a6;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.10);
+  --glass: rgba(255, 255, 255, 0.80);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+
+  /* Fondo: blanco puro con toque muy sutil de azul/teal en las esquinas */
+  background:
+    radial-gradient(800px 400px at 10% 0%, rgba(30, 64, 175, 0.05), transparent 55%),
+    radial-gradient(600px 350px at 90% 5%, rgba(20, 184, 166, 0.05), transparent 50%),
+    #ffffff;
+}
+
+/* ════════════════════════════════════════
+   COMPONENT LAYER — clases reutilizables
+   ════════════════════════════════════════ */
+@layer components {
+
+  /* ── Vidrio esmerilado (secciones card) ── */
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+  }
+
+  /* ── Card genérica ── */
+  .card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  }
+
+  /* ── Pills / badges ── */
+  .pill {
+    @apply text-xs font-semibold px-3 py-1 rounded-full;
+    background: rgba(15, 23, 42, 0.05);
+    color: var(--muted);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+  }
+
+  /* ── Botón primario (azul) ── */
+  .btnPrimary {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl text-white bg-primary transition-all duration-150 shadow-sm hover:bg-primary-dark hover:shadow-md active:scale-95;
+  }
+
+  /* ── Botón oscuro ── */
+  .btnDark {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl text-white bg-ink transition-all duration-150 shadow-sm hover:opacity-90 hover:shadow-md active:scale-95;
+  }
+
+  /* ══ Sidebar items ══ */
+  .sidebarItem {
+    @apply w-full text-left rounded-xl px-4 py-3 transition-all duration-150 cursor-pointer;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .sidebarItem:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .sidebarItemActive {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
